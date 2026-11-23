@@ -3,12 +3,14 @@
   var form=document.getElementById('apply-form');
   if(!form)return;
   var status=document.getElementById('form-status'), btn=document.getElementById('submit-btn');
-  // Requests go through FormSubmit (formsubmit.co), which emails each one to the inbox below.
-  // The inbox owner confirms it once, from the first email FormSubmit sends there.
+  // The form is a plain FormSubmit form (formsubmit.co): its action, hidden _ fields and the _honey
+  // honeypot live in index.html, so it still sends without JavaScript. With JavaScript, this script
+  // checks the fields itself and sends the same data to FormSubmit's AJAX endpoint instead.
   var INBOX='saparali@saparstaffing.com';
-  var ENDPOINT='https://formsubmit.co/ajax/'+INBOX;
+  var ENDPOINT=form.action.replace('formsubmit.co/','formsubmit.co/ajax/');
   // Only the published site sends; local previews show a note instead, so testing never emails anyone.
-  var live=/(^|\.)saparstaffing\.com$|^maqsats\.github\.io$|\.netlify\.app$/.test(location.hostname);
+  var live=/(^|\.)saparstaffing\.com$|^maqsats\.github\.io$/.test(location.hostname);
+  form.noValidate=true; // the messages below replace the browser's own
 
   var other=document.getElementById('role-other'), otherWrap=document.getElementById('other-wrap'), otherInput=document.getElementById('other-roles');
   other.addEventListener('change',function(){
@@ -34,20 +36,16 @@
   }
 
   // One row per field in the email. Several ticked positions become one comma-separated line;
-  // empty optional fields, the Netlify form name and the honeypot are left out.
+  // empty optional fields are left out. The subject names the business.
   function payload(){
     var out={};
     new FormData(form).forEach(function(v,k){
-      if(k==='form-name'||k==='company_website')return;
       v=String(v).trim();
       if(!v)return;
       out[k]=out[k]?out[k]+', '+v:v;
     });
-    var body=new URLSearchParams(out);
-    body.set('_subject','Staffing request: '+(out.business||'new employer'));
-    body.set('_template','table');
-    body.set('_captcha','false');
-    return body;
+    if(out.business)out._subject='Staffing request: '+out.business;
+    return new URLSearchParams(out);
   }
 
   function failed(){
@@ -70,7 +68,7 @@
       return;
     }
     // A filled honeypot means a bot: send nothing, but behave as if it worked.
-    if(form.elements.company_website.value){location.href='thank-you.html';return;}
+    if(form.elements._honey.value){location.href='thank-you.html';return;}
     btn.disabled=true;btn.textContent='Sending…';
     fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:payload()})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
