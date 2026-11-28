@@ -14,7 +14,8 @@ robots.txt, sitemap.xml - for search engines; they only count at the domain root
 assets/site.css  all styles for the three pages (the logo is a base64 PNG at the end, used as a CSS mask)
 assets/site.js   request form logic and the Copy buttons (index.html only)
 img/             founder and work photos
-favicon*, apple-touch-icon.png, icon-512.png, og-image.png - icons and link preview
+favicon.ico (16/32/48 in one file, for browsers and crawlers that ask for /favicon.ico), favicon.png (32), favicon-48.png,
+icon-192.png, apple-touch-icon.png (180), icon-512.png (logo in the structured data), og-image.png - icons and link preview
 
 Design: light theme only.
 Direction "photo-led": the founder's real summer-job photos carry the page, hung on striped sea-glass awnings.
