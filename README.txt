@@ -11,6 +11,7 @@ privacy.html     privacy policy
 thank-you.html   page shown after the form is sent (not indexed by search engines)
 404.html         page for missing addresses; its links start at the site root, so it is only fully styled on saparstaffing.com
 robots.txt, sitemap.xml - for search engines; they only count at the domain root (saparstaffing.com)
+google38f8af67674095d8.html - Google Search Console ownership proof; keep it, or the site loses its verification
 assets/site.css  all styles for the three pages (the logo is a base64 PNG at the end, used as a CSS mask)
 assets/site.js   request form logic and the Copy buttons (index.html only)
 img/             founder and work photos
